@@ -22,8 +22,8 @@ Some important concepts in Tekton:
 ## 2. Prerequisites
 - A Kubernetes cluster (Minikube, Docker Desktop, or any other Kubernetes cluster)
 - kubectl CLI tool
-- Tekton CLI tool ([tkn](https://tekton.dev/docs/cli/))
-- Tekton Pipelines installed on your Kubernetes cluster ([Installation](https://tekton.dev/docs/pipelines/install/)
+- Tekton CLI tool ([tkn cli](https://tekton.dev/docs/cli/))
+- Tekton Pipelines installed on your Kubernetes cluster ([Installation Guide](https://tekton.dev/docs/pipelines/install/))
 - Tekton Dashboard (Optional)
 
 ## 3. Creating CI Pipeline
@@ -309,6 +309,10 @@ We can check the logs of the pipeline run:
 ```shell
 tkn pipelinerun logs smartfactory-ci-notification-service-8l75f
 ```
+
+The result of the pipeline run is a Docker image that is pushed to Docker Hub:
+![DockerHub](../assets/images/dockerhub.png)
+
 
 Tekton has a nice dashboard that you can use to see the status of your pipelines and pipeline runs. You need to install the Tekton Dashboard on your Kubernetes cluster.
 
