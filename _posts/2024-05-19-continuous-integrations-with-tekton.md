@@ -8,7 +8,7 @@ featured: true
 hidden: true
 ---
 
-I am currently refactoring my project, [SmartFactory v2](https://github.com/DragomirAlin/smartfactory/blob/main/READMEv2.md), and I want to set up a CI/CD pipeline to automate the testing and deployment process. In the past, I used GitHub Actions for CI, but I wanted to try a solutions that is more Kubernetes native. I decided to use Tekton Pipelines.
+I am currently refactoring my project, [SmartFactory v2](https://github.com/DragomirAlin/smartfactory/blob/main/READMEv2.md), and I want to set up a CI/CD pipeline to automate the testing and deployment process. In the past, I used GitHub Actions for CI, but I wanted to try a solution that is more Kubernetes native. I decided to use Tekton Pipelines.
 
 ## 1. What is Tekton?
 Tekton is a Cloud Native CI/CD tools that allows you to build, test, and deploy your applications on Kubernetes.
