@@ -4,8 +4,8 @@ title: "Fast Iterative Development on Kubernetes with Telepresence - Cloud Nativ
 author: alin
 categories: [ Kubernetes, "Cloud Native Tool" ]
 image: https://i.postimg.cc/KjRTq25Q/telepresence.png
-featured: true
-hidden: true
+featured: false
+hidden: false
 ---
 
 In this article, you will discover another cloud tool to improve your development workflow on Kubernetes: Telepresence.

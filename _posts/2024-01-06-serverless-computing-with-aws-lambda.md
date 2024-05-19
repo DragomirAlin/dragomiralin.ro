@@ -4,8 +4,8 @@ title: "Serverless Computing with AWS Lambda"
 author: alin
 categories: [ Serverless, AWS ]
 image: https://i.postimg.cc/x86LYxhB/invoice-importer.png
-featured: true
-hidden: true
+featured: false
+hidden: false
 ---
 
 Serverless computing is a cloud computing execution model in which the cloud provider dynamically manages the allocation
