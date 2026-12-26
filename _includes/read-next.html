@@ -1,0 +1,7 @@
+{% comment %} Up to three articles: the next step in "Build a platform", then the most shared topics, then the newest. {% endcomment %}
+{% assign picks = "" | split: "" %}{% assign taken = "|" | append: page.slug | append: "|" %}
+{% assign steps = site.data.start_here | map: "url" %}{% assign next_step = "" %}
+{% for s in steps %}{% if s == page.slug %}{% assign next_step = steps[forloop.index] %}{% endif %}{% endfor %}
+{% for p in site.posts %}{% if next_step and p.slug == next_step %}{% assign picks = picks | push: p %}{% assign taken = taken | append: p.slug | append: "|" %}{% endif %}{% endfor %}
+{% for want in (0..2) %}{% assign need = 2 | minus: want %}{% for p in site.posts %}{% capture key %}|{{ p.slug }}|{% endcapture %}{% if picks.size < 3 %}{% unless taken contains key %}{% assign shared = 0 %}{% for c in p.categories %}{% if page.categories contains c %}{% assign shared = shared | plus: 1 %}{% endif %}{% endfor %}{% if shared >= need %}{% assign picks = picks | push: p %}{% assign taken = taken | append: p.slug | append: "|" %}{% endif %}{% endunless %}{% endif %}{% endfor %}{% endfor %}
+{% if picks.size > 0 %}<section class="read-next"><h2>Read next</h2><ul class="post-list">{% for post in picks %}<li><a href="{{ post.url | relative_url }}">{{ post.title | split: " - Cloud Native Tool" | first }}</a><p>{{ post.description }}</p></li>{% endfor %}</ul></section>{% endif %}

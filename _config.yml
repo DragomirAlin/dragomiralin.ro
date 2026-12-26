@@ -23,7 +23,12 @@ github_username: dragomiralin
 linkedin_username: dragomiralin
 gravatar: a94a23fc0d2667546d6264f58b1916ac
 
-disqus: dragomiralin
+# Comments, stored in this repository's GitHub Discussions (https://giscus.app)
+giscus:
+  repo: DragomirAlin/dragomiralin.ro
+  repo_id: R_kgDOIb_uQg
+  category: Announcements
+  category_id: DIC_kwDOIb_uQs4DOaSS
 # Paste a GA4 measurement ID (G-XXXXXXXXXX) to turn analytics on.
 google_analytics: ""
 

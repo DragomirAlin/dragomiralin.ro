@@ -163,14 +163,16 @@ div.highlighter-rouge{position:relative;background:#1b1d23;color:#f2ede1;border:
 .highlight :is(.m,.mi,.mf,.mh,.no,.nv,.nd){color:#ffb5c8}
 
 .post-footer{margin-top:3.5rem!important;border-top:2px solid var(--edge);padding-top:1.4rem}
-.post-footer nav{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;line-height:1.35}
-.post-footer nav a{color:var(--strong);font-weight:650;text-decoration:none}
-.post-footer nav a:hover{text-decoration:underline}
-.post-footer nav a+a{text-align:right}
-.post-footer nav span{display:block;margin-bottom:.2rem;color:var(--soft);font:500 .85rem/1.5 var(--mono)}
+.prose :is(.read-next,#comments) h2{font-size:1.5rem;margin:0}
+.read-next .post-list{margin-top:.6rem;padding:0}
+.read-next li{display:block;padding:.8rem 0}
+.read-next li+li{margin-top:0!important;border-top:1px solid var(--line)}
+.read-next p{font-size:1rem;line-height:1.55}
 #comments{margin-top:2.5rem}
-#load-comments,dialog button{border:2px solid var(--edge);border-radius:4px;background:var(--violet);color:var(--on-bar);padding:.35rem .9rem;font:700 .92rem/1.6 var(--mono);box-shadow:3px 3px 0 var(--edge);cursor:pointer}
-:is(#load-comments,dialog button):active{transform:translate(3px,3px);box-shadow:none}
+#comments .meta{margin:.4rem 0 1.2rem}
+#comments :is(.giscus,.giscus-frame){width:100%;min-width:0}
+dialog button{border:2px solid var(--edge);border-radius:4px;background:var(--violet);color:var(--on-bar);padding:.35rem .9rem;font:700 .92rem/1.6 var(--mono);box-shadow:3px 3px 0 var(--edge);cursor:pointer}
+dialog button:active{transform:translate(3px,3px);box-shadow:none}
 
 dialog{width:min(100% - 2rem,40rem);max-height:80vh;margin-top:10vh;padding:0;color:var(--text);overflow:auto}
 dialog::backdrop{background:rgb(10 25 20/.65)}

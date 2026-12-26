@@ -25,10 +25,7 @@ layout: default
     {% if page.image and page.show_image != false %}<img class="cover" src="{{ page.image.path | default: page.image | relative_url }}" alt="">{% endif %}
     {{ content | replace: '<img ', '<img loading="lazy" ' | replace: '<table>', '<div class="table"><table>' | replace: '</table>', '</table></div>' }}
     <footer class="post-footer">
-      <nav aria-label="More articles">
-        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Previous article</span>{{ page.previous.title }}</a>{% endif %}
-        {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Next article</span>{{ page.next.title }}</a>{% endif %}
-      </nav>
+      {% include read-next.html %}
       {% if page.comments != false %}{% include comments.html %}{% endif %}
     </footer>
   </div>

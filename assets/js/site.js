@@ -91,15 +91,24 @@
     if (e.key === 'Enter') { e.preventDefault(); results.querySelector('a')?.click(); }
   });
 
-  // Comments load only when asked for, so Disqus does not track every reader
-  $('#load-comments')?.addEventListener('click', (e) => {
-    const { disqus, url } = $('#comments').dataset;
-    window.disqus_config = function () { this.page.url = url; };
-    const s = document.createElement('script');
-    s.src = `https://${disqus}.disqus.com/embed.js`;
-    s.dataset.timestamp = Date.now();
-    s.onerror = () => { $('#disqus_thread').textContent = 'Comments could not load. An ad blocker may be stopping Disqus.'; };
-    document.body.append(s);
-    e.target.remove();
-  });
+  // Comments (giscus) load when the reader gets near them and follow the site theme
+  const comments = $('#comments');
+  const giscusTheme = () => (isDark() ? 'transparent_dark' : 'light');
+  const syncComments = () => $('iframe.giscus-frame')?.contentWindow.postMessage({ giscus: { setConfig: { theme: giscusTheme() } } }, 'https://giscus.app');
+  toggle.addEventListener('click', syncComments);
+  system.addEventListener('change', syncComments);
+  if (comments) {
+    new IntersectionObserver((entries, observer) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      const { repo, repoId, category, categoryId, term } = comments.dataset;
+      const script = document.createElement('script');
+      Object.assign(script.dataset, { repo, repoId, category, categoryId, term, mapping: 'specific', strict: '1', reactionsEnabled: '1', emitMetadata: '0', inputPosition: 'top', theme: giscusTheme(), lang: 'en' });
+      script.src = 'https://giscus.app/client.js';
+      script.crossOrigin = 'anonymous';
+      script.async = true;
+      script.onerror = () => { comments.querySelector('.giscus').textContent = 'Comments could not load. An ad blocker may be stopping them.'; };
+      document.body.append(script);
+    }, { rootMargin: '400px' }).observe(comments);
+  }
 })();

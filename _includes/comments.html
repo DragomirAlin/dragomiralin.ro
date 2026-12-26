@@ -1,5 +1,5 @@
-<section id="comments" data-disqus="{{ site.disqus }}" data-url="{{ page.url | absolute_url }}">
-  <button type="button" id="load-comments">Show comments</button>
-  <div id="disqus_thread"></div>
-  <noscript>Comments need JavaScript. You can also <a href="mailto:{{ site.email }}">email me</a>.</noscript>
+<section id="comments" data-repo="{{ site.giscus.repo }}" data-repo-id="{{ site.giscus.repo_id }}" data-category="{{ site.giscus.category }}" data-category-id="{{ site.giscus.category_id }}" data-term="{{ page.url }}">
+  <h2>Comments</h2>
+  <p class="meta">Sign in with GitHub to comment, or <a href="mailto:{{ site.email }}">email me</a>.</p>
+  <div class="giscus"></div>
 </section>
