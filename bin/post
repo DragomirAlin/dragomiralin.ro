@@ -23,6 +23,7 @@ case "$1" in
     [ -f "$from" ] || { echo "$from doesn't exist."; exit 1; }
     [ ! -e "$to" ] || { echo "$to already exists."; exit 1; }
     mv "$from" "$to"
+    bin/share "$slug" || echo "Run bin/share $slug before you push."
     echo "Moved to $to. It becomes the top story on the home page once you push." ;;
   *) usage ;;
 esac

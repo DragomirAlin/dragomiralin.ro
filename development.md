@@ -21,6 +21,7 @@ The newest article is the top story on the home page. Commit and push to put it 
 
 - `_data/topics.yml` sets the title bar colour of each topic. An article uses its first category.
 - `bin/art my-slug "Serverless"` draws the cover used for the top story. `bin/post new` runs it for you.
+- `bin/share my-slug` makes the image shown when the article is shared on LinkedIn or Slack. `bin/post publish` runs it for you. Run it again if you change the title.
 - `_data/start_here.yml` is the "Build a platform" list on the home page.
 
 The outline lives in `_templates/article.md`. Front matter you can use:
@@ -32,7 +33,7 @@ The outline lives in `_templates/article.md`. Front matter you can use:
 | `time` | How long it takes to follow along |
 | `tested_with` | List of tools and versions |
 | `code` | Link to the source code |
-| `last_modified_at` | Updated date. Also resets the notice shown on articles older than two years |
+| `last_modified_at` | Updated date |
 
 Put these on the line right after a block:
 

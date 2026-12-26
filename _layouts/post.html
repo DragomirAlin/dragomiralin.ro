@@ -3,9 +3,6 @@ layout: default
 ---
 {% assign words = content | strip_html | number_of_words %}
 {% assign minutes = words | divided_by: 200 | at_least: 1 %}
-{% assign age = site.time | date: "%s" | minus: 0 %}
-{% assign born = page.last_modified_at | default: page.date | date: "%s" | minus: 0 %}
-{% assign age = age | minus: born %}
 {% capture toc %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}
 {% assign topic = page.categories | first %}{% capture file %}{{ page.slug }}.md{% endcapture %}
 <div class="reading">
@@ -25,7 +22,6 @@ layout: default
     {% endif %}
   </header>
   <div class="prose">
-    {% if age > 63072000 %}<p class="warning">I wrote this in {{ page.date | date: "%B %Y" }}. Versions and commands may have changed since then, so check the official docs as you go.</p>{% endif %}
     {% if page.image and page.show_image != false %}<img class="cover" src="{{ page.image.path | default: page.image | relative_url }}" alt="">{% endif %}
     {{ content | replace: '<img ', '<img loading="lazy" ' | replace: '<table>', '<div class="table"><table>' | replace: '</table>', '</table></div>' }}
     <footer class="post-footer">
