@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+"""Make the image shown when an article is shared: bin/share SLUG  ->  assets/images/share/SLUG.png
+Uses the article's title, first category and cover. "bin/share home" makes the one for other pages.
+Needs Google Chrome (set CHROME to use another Chromium browser)."""
+import glob, html, json, os, re, subprocess, sys, tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CHROME = os.environ.get("CHROME", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome")
+COLOURS = {"yellow": "#ffd766", "pink": "#ffb5c8", "mint": "#9fe3c1", "violet": "#cdbaff", "sky": "#a6d5ff", "orange": "#ffc08f"}
+
+
+def article(slug):
+    found = glob.glob(f"{ROOT}/_posts/????-??-??-{slug}.md") + glob.glob(f"{ROOT}/_drafts/{slug}.md")
+    if not found:
+        sys.exit(f"No article named {slug}.")
+    head = Path(found[0]).read_text().split("\n---", 1)[0]
+    title = re.search(r"^title:\s*(.+?)\s*$", head, re.M).group(1)
+    title = json.loads(title) if title.startswith('"') else title.strip("'")
+    cats = re.search(r"^categories:\s*\[\s*(.+?)\s*\]", head, re.M)
+    topic = cats.group(1).split(",")[0].strip().strip("\"'") if cats else ""
+    colours = dict(re.findall(r"^([^#:\n]+):\s*(\w+)", (ROOT / "_data/topics.yml").read_text(), re.M))
+    return title.split(" - Cloud Native Tool")[0], topic, COLOURS[colours.get(topic, "yellow")], f"{slug}.md", slug
+
+
+def main():
+    if len(sys.argv) != 2:
+        sys.exit(__doc__)
+    if not os.path.exists(CHROME):
+        sys.exit("Google Chrome not found, so no share image was made. Set CHROME to a Chromium browser.")
+    slug = sys.argv[1]
+    if slug == "home":
+        title, topic, colour, name, art = "Hands-on articles about Kubernetes, cloud and Java", "", COLOURS["yellow"], "dragomiralin.ro", "deploy-kubernetes-on-openstack"
+    else:
+        title, topic, colour, name, art = article(slug)
+    cover = ROOT / f"assets/images/art/{art}.svg"
+    picture = f'<img src="{cover.as_uri()}">' if cover.exists() else ""
+    size = 76 if len(title) < 36 else 64 if len(title) < 56 else 54
+    fonts = "".join(f'@font-face{{font-family:{n};src:url({(ROOT / "assets/fonts" / f).as_uri()});font-weight:100 900}}' for n, f in (("BlogSerif", "source-serif.woff2"), ("BlogMono", "jetbrains-mono.woff2")))
+    # Keep words such as "E-Commerce" on one line
+    heading = re.sub(r"\S+-\S+", lambda m: f'<span style="white-space:nowrap">{m.group()}</span>', html.escape(title))
+    page = f"""<!DOCTYPE html><meta charset="utf-8"><style>{fonts}
+*{{box-sizing:border-box;margin:0}}html,body{{width:1200px;height:630px;overflow:hidden}}
+body{{padding:44px 52px 52px 44px;background:#2f6152 radial-gradient(#558577 2px,transparent 2.6px) 0 0/24px 24px;color:#17171b}}
+main{{height:534px;display:flex;flex-direction:column;background:#fcf8ef;border:4px solid #17171b;border-radius:12px;box-shadow:10px 10px 0 #17171b;overflow:hidden}}
+.bar{{display:flex;align-items:center;gap:32px;height:64px;padding:0 28px;background:{colour};border-bottom:4px solid;font:700 25px BlogMono;white-space:nowrap}}
+.bar span{{overflow:hidden;text-overflow:ellipsis}}.bar i{{flex:1 0 110px;max-width:330px;height:22px;margin-left:auto;background:repeating-linear-gradient(#17171b 0 2px,transparent 2px 10px)}}
+.in{{flex:1;min-height:0;display:flex;gap:44px;padding:36px 36px 36px 44px}}.text{{flex:1;min-width:0;display:flex;flex-direction:column}}
+.topic{{font:700 27px BlogMono;color:#5a2dbd}}h1{{margin:auto 0;font:650 {size}px/1.08 BlogSerif;letter-spacing:-.02em;text-wrap:balance}}
+.mark{{font:800 34px BlogMono;letter-spacing:-.07em}}.mark b{{color:#5a2dbd}}img{{height:100%;border:4px solid #17171b}}</style>
+<main><div class="bar"><span>{html.escape(name)}</span><i></i></div><div class="in"><div class="text"><p class="topic">{html.escape(topic)}</p>
+<h1>{heading}</h1><p class="mark">dragomiralin<b>_</b></p></div>{picture}</div></main>"""
+    out = ROOT / f"assets/images/share/{slug}.png"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) if sys.version_info >= (3, 10) else tempfile.TemporaryDirectory() as tmp:
+        src, shot = Path(tmp, "card.html"), Path(tmp, "card.png")
+        src.write_text(page)
+        try:
+            subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-first-run", "--hide-scrollbars", "--allow-file-access-from-files",
+                            f"--user-data-dir={tmp}/profile", "--window-size=1200,630", "--force-device-scale-factor=1", f"--screenshot={shot}", src.as_uri()],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=40)
+        except subprocess.TimeoutExpired:
+            pass  # Chrome sometimes stays open after saving the picture
+        if not shot.exists():
+            sys.exit("Chrome did not produce an image.")
+        out.write_bytes(shot.read_bytes())
+    print(f"Made {out.relative_to(ROOT)}")
+
+
+main()

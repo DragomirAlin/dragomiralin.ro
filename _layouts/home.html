@@ -14,7 +14,7 @@ layout: default
     {% for post in site.posts offset:1 limit:4 %}{% include card.html post=post %}{% endfor %}
   </div>
   <aside class="side">
-    <section class="window pink"><div class="bar"><h2>About me</h2></div><div class="pane me"><img src="https://www.gravatar.com/avatar/{{ site.gravatar }}?s=144&amp;d=mm&amp;r=x" alt="" width="72" height="72"><p>Hi, I'm Alin, a software engineer. I build things on Kubernetes and write down how. <a href="{{ '/about/' | relative_url }}">More about me</a></p></div></section>
+    <section class="window pink"><div class="bar"><h2>About me</h2></div><div class="pane me"><img src="https://www.gravatar.com/avatar/{{ site.gravatar }}?s=144&amp;d=mm&amp;r=x" alt="" width="72" height="72"><p>Hi, I'm Alin, a Tech Lead working with Java, AWS, Docker and Kubernetes. <a href="{{ '/about/' | relative_url }}">More about me</a></p></div></section>
     <section class="window violet"><div class="bar"><h2>Build a platform</h2></div><ol class="pane steps">{% for s in site.data.start_here %}<li><a href="{{ s.url | prepend: '/' | relative_url }}">{{ s.label }}</a></li>{% endfor %}</ol></section>
     <section class="window sky"><div class="bar"><h2>Topics</h2></div><ul class="pane counts">{% assign topics = site.categories | sort %}{% for t in topics %}<li><a href="{{ '/categories' | relative_url }}#{{ t[0] | replace: ' ', '-' }}">{{ t[0] }}</a><span>{{ t[1].size }}</span></li>{% endfor %}</ul></section>
   </aside>

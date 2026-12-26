@@ -128,6 +128,10 @@ kbd{font:inherit;border:1px solid var(--soft);border-radius:4px;padding:0 .4rem;
 .prose li+li{margin-top:.35rem}
 .prose p>img:not(.portrait),.cover{display:block;border:2px solid var(--edge);border-radius:4px;background:#fff}
 .portrait{border:2px solid var(--edge);border-radius:6px}
+.intro{display:flex;gap:1.75rem;align-items:flex-start}
+.intro .portrait{flex:none}
+.intro .lead{margin-top:0;color:var(--strong)}
+.intro p+p{margin-top:.9rem}
 .topic .post-list{padding:0;display:grid;gap:1.1rem;margin-top:1rem}
 .table{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:.95rem}
@@ -202,6 +206,8 @@ dialog label{font-weight:650;color:var(--strong)}
   .top-story .art img{aspect-ratio:16/10;object-fit:cover}
   .post-list li{grid-template-columns:minmax(0,1fr)}
   .post-list p{grid-column:1}
+  .intro{flex-direction:column;gap:1.1rem}
+  .intro .portrait{width:7rem;height:7rem}
 }
 @media (max-width:26rem){.tools a{display:none}}
 @media print{.site-header,.toc,.copy,#comments,.post-footer,.site-footer{display:none}.window{border:0;box-shadow:none}}
