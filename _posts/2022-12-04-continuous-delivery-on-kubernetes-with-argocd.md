@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "Continuous Delivery on Kubernetes with Argo CD - Cloud Native Tool #002"
-author: alin
 categories: [ Kubernetes, "Cloud Native Tool" ]
-image: https://i.postimg.cc/jKmPtTxJ/argocd-deployment.png
-featured: false
-hidden: false
+description: "Install Argo CD on Kubernetes with Helm, then deploy an application from a Git repository and keep it in sync."
+image: /assets/images/covers/argocd-deployment.webp
 ---
 
 Argo CD is a continuous delivery tool for Kubernetes. It allows developers to define their application deployment infrastructure as code, and then uses that code to automate the deployment of applications to multiple Kubernetes clusters.
@@ -17,7 +15,7 @@ Some of the key features of Argo CD include:
 - Support for multiple clusters and namespaces: Argo CD can manage applications across multiple Kubernetes clusters and namespaces
 - Scalable and highly available architecture: Argo CD is designed to be scalable and highly available
 
-![Argo CD Architecture](../assets/images/smarthome/argocd_architecture.webp)
+![Argo CD Architecture](/assets/images/smarthome/argocd_architecture.webp)
 
 ### ArgoCD Installation
 To install Argo CD, you will first need to have a Kubernetes cluster up and running.
@@ -58,7 +56,7 @@ $ kubectl port-forward service/argocd-argo-cd-server 8888:http
 ```
 
 Access Argo CD Dashboard: `http://localhost:8888`
-![Dashboard](../assets/images/smarthome/argocd-login.png)
+![Dashboard](/assets/images/smarthome/argocd-login.png)
 
 Username: `admin`
 
@@ -93,10 +91,10 @@ spec:
       prune: false
       selfHeal: false
 ```
-![Argo CD App](../assets/images/smarthome/argocd-apps.png)
+![Argo CD App](/assets/images/smarthome/argocd-apps.png)
 
 See detalied deployment
-![Argo CD Deployment](../assets/images/smarthome/argocd-deployment.png)
+![Argo CD Deployment](/assets/images/smarthome/argocd-deployment.png)
 
 See the deployment on kubernetes:
 ```bash

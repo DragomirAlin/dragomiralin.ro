@@ -1,0 +1,7 @@
+#!/bin/sh
+# Preview the blog, drafts included, at http://localhost:4000. Needs Docker.
+set -eu
+cd "$(dirname "$0")/.."
+docker build -q -t dragomiralin-blog -f dev/Dockerfile . >/dev/null
+exec docker run --rm -it -p 127.0.0.1:4000:4000 -v "$PWD":/site dragomiralin-blog \
+  bundle exec jekyll serve --host 0.0.0.0 --drafts --force_polling

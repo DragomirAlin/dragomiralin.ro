@@ -1,0 +1,1 @@
+<li><time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%-d %b %Y" }}</time><a href="{{ include.post.url | relative_url }}">{{ include.post.title | split: " - Cloud Native Tool" | first }}</a>{% unless include.short %}<p>{{ include.post.description }}</p>{% endunless %}</li>

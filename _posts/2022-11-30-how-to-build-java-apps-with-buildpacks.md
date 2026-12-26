@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "How to build your Java Apps with Paketo Buildpacks - Cloud Native Tool #001"
-author: alin
 categories: [ "Cloud Native Tool" ]
-image: https://i.postimg.cc/s3Pn7XLV/buildpacks.webp
-featured: false
-hidden: false
+description: "Turn a small Spring Boot app into a container image without writing a Dockerfile, first with the pack CLI and then with Maven."
+image: /assets/images/covers/buildpacks.webp
 ---
 
 Buildpacks transform your application source code into container images without using Dockerfiles and provides production-ready buildpacks for Java apps

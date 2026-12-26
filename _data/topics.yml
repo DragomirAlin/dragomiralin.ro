@@ -1,0 +1,10 @@
+# Title bar colour for each topic: yellow, pink, mint, violet, sky or orange.
+# An article uses the colour of its first category. Topics not listed are yellow.
+Kubernetes: mint
+OpenStack: pink
+Serverless: violet
+AWS: orange
+Cloud Native Tool: sky
+Continuous Integration: yellow
+Software Architecture: pink
+Internet Of Things: orange

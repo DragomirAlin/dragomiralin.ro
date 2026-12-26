@@ -1,60 +1,16 @@
 ---
 layout: page
-title: About Me
-permalink: /about
+title: About me
+description: Software engineer interested in microservices, cloud and the Internet of Things.
+permalink: /about/
 comments: true
 ---
+<img class="portrait" src="https://www.gravatar.com/avatar/{{ site.gravatar }}?s=320&amp;d=mm&amp;r=x" alt="Portrait of Dragomir Alin" width="160" height="160">
 
-<div class="row justify-content-between">
-<div class="col-md-12">
+Hi, I'm Alin, a software engineer. I like learning every day, and I'm passionate about microservices, cloud and the Internet of Things.
 
-Hi there 👋
+I love building things. This blog is where I write down how I built them, usually on Kubernetes and OpenStack, with Java somewhere on top. Most of my projects are [on GitHub](https://github.com/DragomirAlin?tab=repositories), and I'm always open to collaborating on new ideas.
 
-I'm currently a Software Engineer, I like learning every day and I am passionate about Microservices, Cloud and the Internet of Things.
-<br />
+## Get in touch
 
-<div class="mt-5">
-    <ul>
-        <li>
-            I love building things
-        </li>
-        <li>
-            🔭 I’m currently working on side projects
-        </li>
-        <li>
-            🌱 I’m currently learning about Cloud (Kubernetes, OpenStack, Terraform)
-        </li>
-        <li>
-            🤝 I’m looking to collaborate on new ideas
-        </li>
-        <li>
-            👨🏻‍💻 Most of my projects are available on <a target="_blank" href="https://github.com/DragomirAlin?tab=repositories"><i class="fab fa-github"></i> GitHub</a> 
-        </li>
-    </ul>
-</div>
-
-
-
-
-
-<h4>Contact Me</h4>
-<ul class="navbar-nav ml-auto">
-    <li class="nav-item">
-        <a target="_blank" class="nav-link" href="https://www.linkedin.com/in/dragomiralin/"><i class="fab fa-linkedin-in"></i> dragomiralin</a>
-    </li>
-    <li class="nav-item">
-        <a target="_blank" class="nav-link" href="mailto:dragomirdanielalin@gmail.com"><i class="far fa-envelope"></i> dragomirdanielalin@gmail.com</a>
-    </li>
-    <li class="nav-item">
-        <a target="_blank" class="nav-link" href="https://github.com/dragomiralin"><i class="fab fa-github"></i> dragomiralin</a>
-    </li>
-</ul>
-
-
-<h4>Questions?</h4>
-
-<p>Drop it in the comment section below or email me <a href="mailto:dragomirdanielalin@gmail.com">here</a>!</p>
-
-</div>
-
-</div>
+Email me at [{{ site.email }}](mailto:{{ site.email }}), find me on [LinkedIn](https://www.linkedin.com/in/dragomiralin/), or leave a comment below.

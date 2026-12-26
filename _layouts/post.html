@@ -1,183 +1,40 @@
 ---
 layout: default
-disqus: true
-archive: false
-post_class: post-template
 ---
-
-<!-- Begin Article
-================================================== -->
-<div class="container-fluid p-0">
-    <div class="row g-2">
-        <!-- Post Share -->
-
-        <!-- Post -->
-        {% assign author = site.authors[page.author] %}
-
-        <div class="col-md-10 mt-5">
-            <div class="mainheading">
-                <!-- Author Box -->
-                {% if page.author %}
-                <div class="px-2 row post-top-meta">
-                    <div class="d-flex">
-                        <div class="ms-auto">
-                        {% if author.avatar %}
-                        <img class="author-thumb" src="{{site.baseurl}}/{{ author.avatar }}" alt="{{ author.display_name }}">
-                        {% else %}
-                        <img class="author-thumb" src="https://www.gravatar.com/avatar/{{ author.gravatar }}?s=250&d=mm&r=x" alt="{{ author.display_name }}">
-                        {% endif %}
-                    </div>
-                    </div>
-                    <div class="">
-                        <span style="font-size: 25px;" class="">{{ author.display_name }}</span><a target="_blank" href="{{ author.twitter }}" class="btn follow">Follow</a>
-                        <div class="author-description">{{ author.description }}</div>
-                    </div>
-                </div>
-                {% endif %}
-
-                <!-- Post Title -->
-                <h1 class="posttitle">{{ page.title }}</h1>
-            </div>
-
-            <!-- Adsense if enabled from _config.yml (change your pub id and slot) -->
-            {% if site.adsense == "enabled" %}
-                {% include adsense-under-header.html %}
-            {% endif %}
-            <!-- End Adsense -->
-
-            <!-- Post Featured Image -->
-            {% if page.image %}
-
-            {% if site.lazyimages == "enabled" %}
-            <img class="featured-image img-fluid lazyimg" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAQAAAA3fa6RAAAADklEQVR42mNkAANGCAUAACMAA2w/AMgAAAAASUVORK5CYII=" data-src="{% if page.image contains "://" %}{{ page.image }}{% else %}{{ site.baseurl }}/{{ page.image }}{% endif %}" alt="{{ page.title }}">
-            {% else %}
-            <img class="featured-image img-fluid" src="{% if page.image contains "://" %}{{ page.image }}{% else %}{{ site.baseurl }}/{{ page.image }}{% endif %}" alt="{{ page.title }}">
-            {% endif %}
-
-            {% endif %}
-            <!-- End Featured Image -->
-
-            <!-- Post Content -->
-            <div class="article-post">
-                <!-- Toc if any -->
-                {% if page.toc %}
-                    {% if page.beforetoc %}
-                        <p><em>{{page.beforetoc}}</em></p>
-                    {% endif %}
-                    <div class="toc mt-4 mb-4 lead">
-                        <h3 class="font-weight-bold">Summary</h3>
-                        {% include toc.html html=content %}
-                    </div>
-                {% endif %}
-                <!-- End Toc -->
-                {{content}}
-            </div>
-
-            <!-- Rating -->
-            {% if page.rating %}
-            <div class="rating mb-4 d-flex align-items-center">
-                <strong class="mr-1">Rating:</strong> {% include star_rating.html %}
-            </div>
-            {% endif %}
-
-            <!-- Post Date -->
-            <p>
-            <small>
-                <span class="post-date"><time class="post-date" datetime="{{ page.date | date:"%Y-%m-%d" }}">{{ page.date | date_to_string }}</time></span>           
-                {% if page.last_modified_at %}
-                (Updated: <time datetime="{{ page.last_modified_at | date_to_xmlschema }}" itemprop="dateModified">{{ page.last_modified_at | date: "%b %-d, %Y" }}</time>)
-                {% endif %}
-                </small>
-            </p>
-
-            <!-- Post Categories -->
-            <div class="after-post-cats">
-                <ul class="tags mb-4">
-                    {% assign sortedCategories = page.categories | sort %}
-                    {% for category in sortedCategories %}
-                    <li>
-                        <a class="smoothscroll" href="{{site.baseurl}}/categories#{{ category | replace: " ","-" }}">{{ category }}</a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <!-- End Categories -->
-
-            <!-- Post Tags -->
-            <div class="after-post-tags">
-                <ul class="tags">
-                    {% assign sortedTags = page.tags | sort %}
-                    {% for tag in sortedTags %}
-                    <li>
-                        <a class="smoothscroll" href="{{site.baseurl}}/tags#{{ tag | replace: " ","-" }}">#{{ tag }}</a>
-                    </li>
-                    {% endfor %}
-                </ul>
-            </div>
-            <!-- End Tags -->
-
-            <!-- Prev/Next -->
-            <div class="row PageNavigation d-flex justify-content-between font-weight-bold">
-            {% if page.previous.url %}
-            <a class="prev d-block col-md-6" href="{{ site.url }}/{{page.previous.url}}"> &laquo; {{page.previous.title}}</a>
-            {% endif %}
-            {% if page.next.url %}
-            <a class="next d-block col-md-6 text-lg-right" href="{{ site.url }}/{{page.next.url}}">{{page.next.title}} &raquo; </a>
-            {% endif %}
-            <div class="clearfix"></div>
-            </div>
-            <!-- End Categories -->
-
-        </div>
-        <div class="col-md-2 pl-0">
-            {% include share.html %}
-        </div>
-
-        <!-- End Post -->
-
-    </div>
+{% assign words = content | strip_html | number_of_words %}
+{% assign minutes = words | divided_by: 200 | at_least: 1 %}
+{% assign age = site.time | date: "%s" | minus: 0 %}
+{% assign born = page.last_modified_at | default: page.date | date: "%s" | minus: 0 %}
+{% assign age = age | minus: born %}
+{% capture toc %}{% include toc.html html=content sanitize=true h_min=2 h_max=3 %}{% endcapture %}
+{% assign topic = page.categories | first %}{% capture file %}{{ page.slug }}.md{% endcapture %}
+<div class="reading">
+{% if toc contains '<li' %}<details class="toc window violet" open><summary class="bar">On this page</summary><nav class="pane" aria-label="On this page">{{ toc }}</nav></details>{% endif %}
+<article class="window post {{ site.data.topics[topic] | default: 'yellow' }}">{% include bar.html name=file %}
+<div class="pane">
+  <header class="post-header">
+    <h1>{{ page.title | split: " - Cloud Native Tool" | first }}</h1>
+    {% if page.description %}<p class="lead">{{ page.description }}</p>{% endif %}
+    <p class="meta"><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%-d %B %Y" }}</time>{% if page.last_modified_at %}, updated {{ page.last_modified_at | date: "%-d %B %Y" }}{% endif %}. {{ minutes }} min read. Filed under {% for c in page.categories %}<a href="{{ '/categories' | relative_url }}#{{ c | replace: ' ', '-' }}">{{ c }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}.</p>
+    {% if page.time or page.tested_with or page.code %}
+    <dl class="facts">
+      {% if page.time %}<div><dt>Time to follow along</dt><dd>{{ page.time }}</dd></div>{% endif %}
+      {% if page.tested_with %}<div><dt>Tested with</dt><dd>{{ page.tested_with | join: ", " }}</dd></div>{% endif %}
+      {% if page.code %}<div><dt>Source code</dt><dd><a href="{{ page.code }}">{{ page.code | remove: "https://" }}</a></dd></div>{% endif %}
+    </dl>
+    {% endif %}
+  </header>
+  <div class="prose">
+    {% if age > 63072000 %}<p class="warning">I wrote this in {{ page.date | date: "%B %Y" }}. Versions and commands may have changed since then, so check the official docs as you go.</p>{% endif %}
+    {% if page.image and page.show_image != false %}<img class="cover" src="{{ page.image.path | default: page.image | relative_url }}" alt="">{% endif %}
+    {{ content | replace: '<img ', '<img loading="lazy" ' | replace: '<table>', '<div class="table"><table>' | replace: '</table>', '</table></div>' }}
+    <footer class="post-footer">
+      <nav aria-label="More articles">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Previous article</span>{{ page.previous.title }}</a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Next article</span>{{ page.next.title }}</a>{% endif %}
+      </nav>
+      {% if page.comments != false %}{% include comments.html %}{% endif %}
+    </footer>
+  </div>
+</div></article>
 </div>
-<!-- End Article
-================================================== -->
-
-<!-- Begin Comments
-================================================== -->
-{% if page.comments != false %}
-    <div class="container">
-        <div id="comments" class="row justify-content-center mb-5">
-            <div class="col-md-8">
-                {% include disqus.html %}
-            </div>
-        </div>
-    </div>
-{% endif %}
-<!--End Comments
-================================================== -->
-
-<!-- Review with LD-JSON, adapt it for your needs if you like, but make sure you test the generated HTML source code first: 
-https://search.google.com/structured-data/testing-tool/u/0/
-================================================== -->
-{% if page.rating %}
-<script type="application/ld+json">
-{
-  "@context": "http://schema.org/",
-  "@type": "Review",
-  "itemReviewed": {
-    "@type": "Thing",
-    "name": "{{ page.title }}"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "{{ author.display_name }}"
-  },
-  "datePublished": "{{ page.date | date:"%Y-%m-%d" }}",
-  "reviewRating": {
-    "@type": "Rating",
-    "ratingValue": "{{ page.rating }}",
-    "bestRating": "5"
-  }
-}
-</script>
-<script src="/assets/scripts/copyCode.js"></script>
-
-{% endif %}

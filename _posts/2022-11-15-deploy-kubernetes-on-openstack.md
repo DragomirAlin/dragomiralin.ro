@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "Deploy Kubernetes Cluster on OpenStack using Kubespray"
-author: alin
 categories: [ Kubernetes, OpenStack ]
-image: https://i.postimg.cc/G20FTVZh/infra.webp
-featured: false
-hidden: false
+description: "Create the OpenStack infrastructure with Terraform, then let Kubespray's Ansible playbooks turn it into a working Kubernetes cluster."
+image: /assets/images/covers/infra.webp
 ---
 
 In this article, you will learn how to deploy Kubernetes using Kubespray on OpenStack Cloud. Kubespray is a tool that provides a set of Ansible playbooks, inventory, provisioing tools to deploy a production-ready Kubernetes cluster. It is a nice tool to deploy a Kubernetes cluster on OpenStack. There are also other tools for deploying Kubernetes such as kOps and Kubeadm.

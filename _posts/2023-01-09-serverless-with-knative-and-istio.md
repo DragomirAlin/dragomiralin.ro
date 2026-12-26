@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "Serverless with Knative and Istio on Kubernetes"
-author: alin
 categories: [ Kubernetes, Serverless ]
-image: https://i.postimg.cc/pLVNkRXS/serverless-knative.png
-featured: false
-hidden: false
+description: "Install Knative Serving on top of Istio, set up a domain with automatic TLS, and deploy a service that scales on demand."
+image: /assets/images/covers/serverless-knative.webp
 ---
 
 **Knative** is an open source project that provides a set of building blocks for creating, deploying, and running serverless applications on Kubernetes. It includes components for building, serving, and scaling containerized applications, and can be used to run a variety of workloads, including microservices, batch jobs, and functions.
@@ -23,7 +21,7 @@ hidden: false
 
 **Istio** is a service mesh tools that provides observability, security in depth, and traffic management.
 
-### Prerequirments:
+### Prerequisites:
  - Istio ([Install Istio](https://dragomiralin.ro/install-istio-and-octavia-load-balancer))
  - Cert Manager
 

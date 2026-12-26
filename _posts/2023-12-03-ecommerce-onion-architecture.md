@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "Building a Robust E-Commerce Platform with Onion Architecture"
-author: alin
 categories: [ "Software Architecture" ]
-image: https://i.postimg.cc/WzYPmxq1/ecommerce.jpg
-featured: false
-hidden: false
+description: "How I structured a Java and Spring Boot shop with ports and adapters, and which module is allowed to depend on which."
+image: /assets/images/covers/ecommerce.webp
 ---
 
 Another E-Commerce project used to learn and practice a wide range of best practices and tools.
@@ -71,7 +69,7 @@ The following is a high-level overview of how the architecture looks like:
 4. The E-Commerce API use external Invoice Gateway to generate invoices.
 5. The E-Commerce API use Postgres to store the data.
 
-![architecture](../assets/images/ecommerce-architecture.png)
+![architecture](/assets/images/ecommerce-architecture.png)
 
 
 I'm going to document all the steps of developing this application.
@@ -108,7 +106,7 @@ The Hexagonal Architecture advantages:
 3. Test business logic in isolation from external systems
 
 
-![Hexagonal Architecture](../assets/images/hexagonal_architecture.png)
+![Hexagonal Architecture](/assets/images/hexagonal_architecture.png)
 
 
 ### Dependency Management

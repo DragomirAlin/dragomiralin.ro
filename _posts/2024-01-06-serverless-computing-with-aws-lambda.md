@@ -1,11 +1,9 @@
 ---
 layout: post
 title: "Serverless Computing with AWS Lambda"
-author: alin
 categories: [ Serverless, AWS ]
-image: https://i.postimg.cc/x86LYxhB/invoice-importer.png
-featured: false
-hidden: false
+description: "How AWS Lambda runs your code, when not to use it, and two small projects I built with it: a notification service and an invoice importer."
+image: /assets/images/covers/invoice-importer.webp
 ---
 
 Serverless computing is a cloud computing execution model in which the cloud provider dynamically manages the allocation
@@ -48,7 +46,7 @@ This is a typical workflow when a function is invoked by an event source if the 
 4. A language runtime is initialized.
 5. The function code is executed.
 
-![AWS Lambda Execution Environment](../assets/images/aws-lambda-architecture.png)
+![AWS Lambda Execution Environment](/assets/images/aws-lambda-architecture.png)
 
 ### AWS Lambda Languages and Runtimes
 
@@ -110,7 +108,7 @@ The application is composed of the following components:
 - DynamoDB table to store the notifications.
 - Amazon SES to send the emails.
 
-![Notifications Service](../assets/images/notification-service.png)
+![Notifications Service](/assets/images/notification-service.png)
 
 Github Repo: [notification-service](https://github.com/DragomirAlin/serverless/tree/main/aws/invoice-importer)
 
@@ -123,7 +121,7 @@ The application is composed of the following components:
 - Lambda function to process the CSV files and import the invoices into the database.
 - DynamoDB table to store the invoices.
 
-![Invoice Importer](../assets/images/invoice-importer.png)
+![Invoice Importer](/assets/images/invoice-importer.png)
 
 Github Repo: [invoice-importer](https://github.com/DragomirAlin/serverless/tree/main/aws/invoice-importer)
 

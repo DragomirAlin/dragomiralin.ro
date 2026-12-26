@@ -1,0 +1,7 @@
+# The "Build a platform" list on the home page, in reading order.
+# url is the post file name without its date.
+- { label: Create the cluster, url: deploy-kubernetes-on-openstack }
+- { label: Open it to the internet, url: expose-kubernetes-with-haproxy-and-cloudflare }
+- { label: Add a service mesh, url: install-istio-and-octavia-load-balancer }
+- { label: Deploy from Git, url: continuous-delivery-on-kubernetes-with-argocd }
+- { label: Run serverless services, url: serverless-with-knative-and-istio }
