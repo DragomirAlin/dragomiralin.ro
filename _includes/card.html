@@ -1,0 +1,4 @@
+{% assign p = include.post %}{% assign topic = p.categories | first %}
+<article class="window {{ site.data.topics[topic] | default: 'yellow' }}">{% capture file %}{{ p.slug }}.md{% endcapture %}{% include bar.html name=file %}
+<div class="pane"><p class="topic-link"><a href="{{ '/categories' | relative_url }}#{{ topic | replace: ' ', '-' }}">{{ topic }}</a></p>
+<h2><a href="{{ p.url | relative_url }}">{{ p.title | split: " - Cloud Native Tool" | first }}</a></h2><p>{{ p.description }}</p><time datetime="{{ p.date | date: '%Y-%m-%d' }}">{{ p.date | date: "%-d %b %Y" }}</time></div></article>

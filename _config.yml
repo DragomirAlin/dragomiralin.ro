@@ -1,83 +1,44 @@
-name: Dragomir Alin's Tech Blog - Java, Kubernetes, Cloud, Internet Of Things
-title: Tech Blog
-email: dragomirdanielalin@gmail.com
-logo: 'assets/images/favicon.png'
-favicon: 'assets/images/favicon.png'
-description: "Java, Kubernetes, Cloud, Internet Of Things"
-disqus: 'dragomiralin'
-google_analytics: 'UA-249556804-1'
+title: Dragomir Alin
+description: "Hands-on articles about Kubernetes, cloud infrastructure and Java."
+url: "https://dragomiralin.ro"
 baseurl: ""
-url: "https://dragomiralin.ro" 
-domain: dragomiralin.ro
-twitter_username: DragomirAlin9
-github_username: dragomiralin
+repository: DragomirAlin/dragomiralin.ro
+lang: en
 permalink: /:title
 include: ["_pages"]
 
-authors:
-  alin:
-    name: Alin
-    display_name: Alin
-    gravatar: a94a23fc0d2667546d6264f58b1916ac
-    email: dragomirdanielalin@gmail.com
-    web: dragomiralin.ro
-    twitter: https://twitter.com/DragomirAlin9
-    description: "Java, Kubernetes, Cloud, Internet Of Things"
+author:
+  name: Dragomir Alin
+  twitter: DragomirAlin9
+twitter:
+  username: DragomirAlin9
+  card: summary_large_image
+social:
+  name: Dragomir Alin
+  links:
+    - https://github.com/dragomiralin
+    - https://www.linkedin.com/in/dragomiralin/
+email: dragomirdanielalin@gmail.com
+github_username: dragomiralin
+linkedin_username: dragomiralin
+gravatar: a94a23fc0d2667546d6264f58b1916ac
 
-# Build settings
-theme: minima
+disqus: dragomiralin
+# Paste a GA4 measurement ID (G-XXXXXXXXXX) to turn analytics on.
+google_analytics: ""
+
 plugins:
-  - jekyll-paginate
   - jekyll-sitemap
   - jekyll-feed
   - jekyll-seo-tag
-  - jekyll-archives
-  - jekyll-spaceship
 
-# Archives
-jekyll-archives:
-  enabled:
-    - categories
-  layout: archive
-  permalinks:
-    category: '/category/:name/'
-    
-# Pagination 
-paginate: 6
-paginate_path: /page:num/
-    
-# Other
 markdown: kramdown
-
 kramdown:
   input: GFM
   syntax_highlighter: rouge
-  syntax_highlighter_opts:
-    block:
-      line_numbers: true
 
-# Adsense (change to "enabled" to activate, also your client id and ad slot. Create a new ad unit from your Adsense account to get the slot.)
-adsense: "disabled"
-# Exclude from processing.
-# The following items will not be processed, by default.
-# Any item listed under the `exclude:` key here will be automatically added to
-# the internal "default list".
-#
-# Excluded items can be processed by explicitly listing the directories or
-# their entries' file path in the `include:` list.
-#
-# exclude:
-#   - .sass-cache/
-#   - .jekyll-cache/
-#   - gemfiles/
-#   - Gemfile
-#   - Gemfile.lock
-#   - node_modules/
-#   - vendor/bundle/
-#   - vendor/cache/
-#   - vendor/gems/
-#   - vendor/ruby/
-lazyimages: "disabled"
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
 
-exclude: [changelog.md, LICENSE.txt, README.md, Gemfile, Gemfile.lock]
-
+exclude: [README.md, development.md, Gemfile, Gemfile.lock, vendor, bin, dev, .idea]

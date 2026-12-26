@@ -1,11 +1,9 @@
 ---
 layout: post
 title: "Continuous Integrations with Tekton - Cloud Native Tool #004"
-author: alin
 categories: [ Kubernetes, "Continuous Integration" ]
-image: https://i.postimg.cc/s2nGVVzS/tekton-dashboard.png
-featured: true
-hidden: true
+description: "Build and test Java microservices and push their images to Docker Hub, using a Tekton pipeline that runs inside the cluster."
+image: /assets/images/covers/tekton-dashboard.webp
 ---
 
 I am currently refactoring my project, [SmartFactory v2](https://github.com/DragomirAlin/smartfactory/blob/main/READMEv2.md), and I want to set up a CI/CD pipeline to automate the testing and deployment process. In the past, I used GitHub Actions for CI, but I wanted to try a solution that is more Kubernetes native. I decided to use Tekton Pipelines.
@@ -30,7 +28,7 @@ Some important concepts in Tekton:
 
 I have this repository that contains 4 microservices: `data-collector-service`, `notification-service`, `subscription-service` and `user-management-service`. I want to create a CI pipeline that will build and test each microservice.
 
-![SmartFactory Repository](../assets/images/smartfactory-repository.png)
+![SmartFactory Repository](/assets/images/smartfactory-repository.png)
 
 Our pipeline will have the following steps:
 - **Clone the repository**: Clone the repository from GitHub.
@@ -311,12 +309,12 @@ tkn pipelinerun logs smartfactory-ci-notification-service-8l75f
 ```
 
 The result of the pipeline run is a Docker image that is pushed to Docker Hub:
-![DockerHub](../assets/images/dockerhub.png)
+![DockerHub](/assets/images/dockerhub.png)
 
 
 Tekton has a nice dashboard that you can use to see the status of your pipelines and pipeline runs. You need to install the Tekton Dashboard on your Kubernetes cluster.
 
-![Tekton Dashboard](../assets/images/tekton-dashboard.png)
+![Tekton Dashboard](/assets/images/tekton-dashboard.png)
 
 
 

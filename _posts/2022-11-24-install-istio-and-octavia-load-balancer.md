@@ -1,16 +1,14 @@
 ---
 layout: post
 title:  "Install Istio and Octavia Load Balancer on Kubernetes"
-author: alin
 categories: [ Kubernetes, OpenStack ]
-image: https://i.postimg.cc/jdqjcvTx/kiali.webp
-featured: false
-hidden: false
+description: "Add Istio as the service mesh and use an Octavia load balancer as its ingress gateway, then check the traffic in Kiali."
+image: /assets/images/covers/kiali.webp
 ---
 
 We are going to use Istio as a service mesh for our Kubernetes Cluster and Octavia Load Balancer as ingress gateway for mesh.
 
-### Prequiresitions:
+### Prerequisites:
 - Kubernetes Cluster deployed with Ansible ([article](https://dragomiralin.ro/deploy-kubernetes-on-openstack))
 - OpenStack Cloud Controller Manager
 - OpenStack Octavia Enabled
@@ -256,4 +254,4 @@ Access the Kiali dashboard
 $ istioctl dashboard kiali
 ```
 
-![Kiali](../assets/images/kiali-2.png)
+![Kiali](/assets/images/kiali-2.png)

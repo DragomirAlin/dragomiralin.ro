@@ -1,11 +1,9 @@
 ---
 layout: post
 title: "Fast Iterative Development on Kubernetes with Telepresence - Cloud Native Tool #003"
-author: alin
 categories: [ Kubernetes, "Cloud Native Tool" ]
-image: https://i.postimg.cc/KjRTq25Q/telepresence.png
-featured: false
-hidden: false
+description: "Run one microservice on your laptop while the rest stay on the cluster, and debug a service that is already deployed."
+image: /assets/images/covers/telepresence.webp
 ---
 
 In this article, you will discover another cloud tool to improve your development workflow on Kubernetes: Telepresence.
@@ -13,7 +11,7 @@ Telepresence helps us to develop and debug Kubernetes microservices locally and 
 
 ### 1. What is Telepresence?
 
-<img src="../assets/images/telepresence/telepresence-logo.svg" width="300" height="300" />
+<img src="/assets/images/telepresence/telepresence-logo.svg" width="300" height="300" />
 
 
 [Telepresence.io](https://www.telepresence.io/) is an open-source tool that allows us to set up remote development environments on Kubernetes while having
@@ -93,10 +91,10 @@ and the `notification-service` to work properly.
 Let's develop the `deposit-service` locally and use the `account-service` and the `notification-service` running on
 Kubernetes.
 
-![Scenario 1 calls](../assets/images/telepresence/calls-scenario-1.png)
+![Scenario 1 calls](/assets/images/telepresence/calls-scenario-1.png)
 
 Start `deposit-service` locally in our IDE.
-![Deposit Service](../assets/images/telepresence/deposit-api.png)
+![Deposit Service](/assets/images/telepresence/deposit-api.png)
 
 Let's check if Telepresence is connected to the Kubernetes cluster.
 
@@ -155,7 +153,7 @@ telepresence uninstall --agent deposit-service
 We have several microservices running on Kubernetes, we want to debug `account-service` locally. We can use Telepresence
 to intercept the microservice and debug it locally.
 
-![Scenario 2 calls](../assets/images/telepresence/calls-scenario-2.png)
+![Scenario 2 calls](/assets/images/telepresence/calls-scenario-2.png)
 
 We will make a request to `deposit-service`(running on kubernetes) and `deposit-service` will call `account-service`. We
 want to debug `account-service` locally.
@@ -203,7 +201,7 @@ http POST http://localhost:8881/deposits accountId=5 amount=5
 
 `deposit-service` will call `account-service` and we can debug the code locally.
 
-![deposit-service dev](../assets/images/telepresence/account-service-dev.png)
+![deposit-service dev](/assets/images/telepresence/account-service-dev.png)
 
 
 Clean up the Telepresence agent.

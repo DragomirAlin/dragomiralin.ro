@@ -1,11 +1,9 @@
 ---
 layout: post
 title:  "Expose your Kubernetes Ingress Controller with HAProxy and Cloudflare"
-author: alin
 categories: [ Kubernetes ]
-image: https://i.postimg.cc/SxhbVxCW/cloudflare-haproxy-k8s.webp
-featured: false
-hidden: false
+description: "Your cluster sits in a private subnet. Put HAProxy in front of the workers, point Cloudflare at it, and reach the NGINX Ingress Controller from the internet."
+image: /assets/images/covers/cloudflare-haproxy-k8s.webp
 ---
 
 In the previous article ([link](https://dragomiralin.ro/deploy-kubernetes-on-openstack)), we deployed a Kubernetes Cluster by Kubespray on OpenStack. Now, our cluster is in a private subnet, so we cannot reach it from the outside. We will install an NGINX Ingress Controller to expose our applications, and to reach to the Ingress Controller we will install a HAProxy in front of our kubernetes workers that has both internal and external connectivity.
@@ -17,7 +15,7 @@ Other solutions to expose your Kubernetes Services on internet:
 
 This time we assume we don't have Octavia Load Balancer, so we need to create our HAProxy load balancer on an instance in front of our worker nodes and direct the traffic to the NGINX Ingress Controller
 
-## Prequiresitions
+## Prerequisites
 - OpenStack Provider ([Cloudify.ro](https://cloudify.ro) in my case)
 - an Kubernetes Cluster up and running deployed by Kubespray with Terraform and Ansible on OpenStack
 

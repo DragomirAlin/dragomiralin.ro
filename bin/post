@@ -1,0 +1,28 @@
+#!/bin/sh
+# bin/post new "My title"      start a draft in _drafts/
+# bin/post publish my-title    move the draft to _posts/ with today's date
+set -eu
+cd "$(dirname "$0")/.."
+usage() { sed -n '2,3p' "$0" | cut -c3-; exit 1; }
+[ $# -eq 2 ] && [ -n "$2" ] || usage
+case "$1" in
+  new)
+    slug=$(printf '%s' "$2" | tr '[:upper:]' '[:lower:]' | LC_ALL=C sed -E 's/[^a-z0-9]+/-/g; s/^-|-$//g')
+    [ -n "$slug" ] || { echo "Use at least one letter or number in the title."; exit 1; }
+    file="_drafts/$slug.md"
+    [ ! -e "$file" ] || { echo "$file already exists."; exit 1; }
+    mkdir -p _drafts
+    TITLE=$(printf '%s' "$2" | sed 's/\\/\\\\/g; s/"/\\"/g') awk '
+      $0 == "title: \"TITLE\"" { print "title: \"" ENVIRON["TITLE"] "\""; next } { print }' _templates/article.md > "$file"
+    bin/art "$slug" Kubernetes
+    echo "Created $file and its cover, assets/images/art/$slug.svg"
+    echo "For another topic, change categories and redraw it: bin/art $slug \"Topic\"" ;;
+  publish)
+    slug=$(basename "$2" .md)
+    from="_drafts/$slug.md"; to="_posts/$(date +%Y-%m-%d)-$slug.md"
+    [ -f "$from" ] || { echo "$from doesn't exist."; exit 1; }
+    [ ! -e "$to" ] || { echo "$to already exists."; exit 1; }
+    mv "$from" "$to"
+    echo "Moved to $to. It becomes the top story on the home page once you push." ;;
+  *) usage ;;
+esac

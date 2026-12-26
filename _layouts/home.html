@@ -1,0 +1,22 @@
+---
+layout: default
+---
+{% assign top = site.posts.first %}{% assign topic = top.categories | first %}{% capture art %}/assets/images/art/{{ top.slug }}.svg{% endcapture %}{% assign has_art = site.static_files | where: "path", art | first %}
+<h1 class="sr-only">{{ site.title }}: {{ site.description }}</h1>
+<div class="desktop">
+  <div class="stories">
+    <article class="window {{ site.data.topics[topic] | default: 'yellow' }} top-story{% unless has_art %} no-art{% endunless %}">{% capture file %}{{ top.slug }}.md{% endcapture %}{% include bar.html name=file %}
+      <div class="pane"><div><p class="topic-link"><strong>Latest</strong> <a href="{{ '/categories' | relative_url }}#{{ topic | replace: ' ', '-' }}">{{ topic }}</a></p>
+        <h2><a href="{{ top.url | relative_url }}">{{ top.title | split: " - Cloud Native Tool" | first }}</a></h2>
+        <p>{{ top.description }}</p><time datetime="{{ top.date | date: '%Y-%m-%d' }}">{{ top.date | date: "%-d %B %Y" }}</time></div>
+        {% if has_art %}<a class="art" href="{{ top.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ art | relative_url }}" alt="" width="320" height="380"></a>{% endif %}
+      </div></article>
+    {% for post in site.posts offset:1 limit:4 %}{% include card.html post=post %}{% endfor %}
+  </div>
+  <aside class="side">
+    <section class="window pink"><div class="bar"><h2>About me</h2></div><div class="pane me"><img src="https://www.gravatar.com/avatar/{{ site.gravatar }}?s=144&amp;d=mm&amp;r=x" alt="" width="72" height="72"><p>Hi, I'm Alin, a software engineer. I build things on Kubernetes and write down how. <a href="{{ '/about/' | relative_url }}">More about me</a></p></div></section>
+    <section class="window violet"><div class="bar"><h2>Build a platform</h2></div><ol class="pane steps">{% for s in site.data.start_here %}<li><a href="{{ s.url | prepend: '/' | relative_url }}">{{ s.label }}</a></li>{% endfor %}</ol></section>
+    <section class="window sky"><div class="bar"><h2>Topics</h2></div><ul class="pane counts">{% assign topics = site.categories | sort %}{% for t in topics %}<li><a href="{{ '/categories' | relative_url }}#{{ t[0] | replace: ' ', '-' }}">{{ t[0] }}</a><span>{{ t[1].size }}</span></li>{% endfor %}</ul></section>
+  </aside>
+  <section id="articles" class="window yellow archive"><div class="bar"><h2>All articles</h2><i aria-hidden="true"></i></div><ul class="pane post-list">{% for post in site.posts %}{% include post-row.html post=post short=true %}{% endfor %}</ul></section>
+</div>
